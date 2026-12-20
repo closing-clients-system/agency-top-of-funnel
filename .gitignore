@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Pipeline outputs (contain prospect data — never commit)
+data/*
+!data/.gitkeep
+runs/
+output/
+*.csv
+!01-ai-ark-list-building/*.csv
+cache/
+.scrape-cache/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Netlify local
+.netlify
