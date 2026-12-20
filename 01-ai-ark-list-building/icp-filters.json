@@ -1,0 +1,92 @@
+{
+  "name": "CCS Acquisition System ICP",
+  "notes": "People search for owners and sales leaders at B2B companies that can buy a client acquisition system. Export from the AI Ark UI. Do not people-export via API unless the owner asks.",
+  "location_default": ["United States", "Canada"],
+  "location_us_only_if_asked": ["United States"],
+  "company_type_exclude": ["GOVERNMENT_AGENCY", "NON_PROFIT", "EDUCATIONAL"],
+  "exclude_technologies": ["Outlook", "microsoft outlook", "outlook web app"],
+  "employee_size_custom": {"min": 11, "max": 500},
+  "exact_match_titles": "WORD",
+  "never_auto_exclude_industries": true,
+  "titles": [
+    "Owner",
+    "Founder",
+    "Co-Founder",
+    "CEO",
+    "President",
+    "Managing Partner",
+    "Managing Director",
+    "Principal",
+    "Partner",
+    "Chief Revenue Officer",
+    "VP of Sales",
+    "VP Sales",
+    "Head of Sales",
+    "Director of Sales",
+    "VP of Business Development",
+    "Head of Business Development",
+    "Director of Business Development"
+  ],
+  "company_keywords_include": [
+    "B2B",
+    "manufacturer",
+    "industrial",
+    "commercial",
+    "wholesale",
+    "distributor",
+    "logistics",
+    "engineering",
+    "fabrication",
+    "equipment"
+  ],
+  "hard_exclude_company_types_later_in_scoring": [
+    "marketing agencies",
+    "ad agencies",
+    "staffing and recruiting",
+    "IT consulting and MSPs",
+    "lenders and financial brokers",
+    "government-primary sellers",
+    "defense and aerospace procurement sellers"
+  ],
+  "json_search_payload": {
+    "page": 0,
+    "size": 25,
+    "account": {
+      "location": {"any": {"include": ["United States", "Canada"]}},
+      "employeeSize": {"type": "RANGE", "range": [{"start": 11, "end": 500}]},
+      "type": {"any": {"exclude": ["GOVERNMENT_AGENCY", "NON_PROFIT", "EDUCATIONAL"]}},
+      "keyword": {
+        "any": {
+          "include": ["B2B", "manufacturer", "industrial", "commercial", "distributor"]
+        }
+      },
+      "technologies": {
+        "any": {"exclude": ["Outlook", "microsoft outlook", "outlook web app"]}
+      }
+    },
+    "contact": {
+      "location": {"any": {"include": ["United States", "Canada"]}},
+      "experience": {
+        "current": {
+          "title": {
+            "any": {
+              "include": {
+                "mode": "WORD",
+                "content": [
+                  "Owner",
+                  "Founder",
+                  "CEO",
+                  "President",
+                  "Managing Partner",
+                  "VP of Sales",
+                  "Head of Sales",
+                  "Director of Sales"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
